@@ -1,0 +1,608 @@
+from tkinter import *
+from tkinter import ttk
+window = Tk()
+COLOR4 = '#A0937D'
+COLOR3 = '#F6E6CB'
+COLOR2 = '#E7D4B5'
+COLOR1 = '#B6C7AA'
+window.geometry('1350x730')
+window.title('programming homework')
+window.config(bg=COLOR1)
+
+frame = Frame(window)
+frame.pack()
+frame.config(bg=COLOR1)
+
+label_frame2 = LabelFrame(frame, text='Answers', font=('modern', 25, 'bold'), fg=COLOR2, bg=COLOR1)
+label_frame2.grid(column=0, row=1)
+
+# v_s = Scrollbar(label_frame2)
+# v_s.pack(side=RIGHT, fill=Y)
+
+label = Text(label_frame2, height=25, width=100, bg=COLOR2, font='terminal', wrap='none', pady=20, padx=20)
+label.pack(padx=20, pady=20)
+scrollbar = ttk.Scrollbar(label_frame2, command=label.yview)
+scrollbar.place(relx=1, rely=0, relheight=1, anchor='ne')
+label.config(yscrollcommand=scrollbar.set)
+
+# label.pack(side=TOP, fill=X)
+
+
+def built_in_function():
+    label.delete('1.0', 'end')
+    label.insert(END, '''[
+    1)
+    # 1 print() prints the given object
+    print('this is homework of built in functions.')
+
+    2)
+    # 2 property() returns the property of attribute
+    # use a method as an attribute
+    class Employee:
+        def __init__(self, first, last):
+            self.first = first
+            self.last = last
+
+        @property
+        def email(self):
+            return '{}.{}@email.com'.format(self.first, self.last)
+
+        @property
+        def fullname(self):
+            return '{} {}'.format(self.first, self.last)
+
+        @fullname.setter
+        def fullname(self, name):
+            first, last = name.split(' ')
+            self.first = first
+
+        @fullname.deleter
+        def fullname(self):
+            print('delete')
+            self.first = None
+            self.last = None
+
+    emp1 = Employee('john', 'smith')
+    emp1.fullname = 'ahmad emran'
+    print(emp1.first)
+    print(emp1.email)
+    print(emp1.fullname)
+
+    del emp1.fullname
+
+    3)
+    # 3 range() returns a sequence of integers
+    print(range(1, 4))
+
+    4)
+    # 4 repr() returns a printable representation of the object
+    original_string = repr("Hello, world!")
+    print(original_string)  # Output: "'Hello, world!'"
+
+    recreated_object = eval(original_string)
+    print(recreated_object)  # Output: Hello, world!
+
+    5)
+    # 5 python reversed() returns the reversed iterator of a sequence
+    a = [2, 3, 4]
+    print(list(reversed(a)))
+
+    6)
+    # 6 python round() rounds a number
+    print(round(3.5))
+
+    7)
+    # 7 python set() constructs a set
+    list1 = [2, 3, 4]
+    print(set(list1))
+
+    8)
+    # 8 python setattr() sts the value of an attribute of an object
+    class Person:
+        name = 'ahmad'
+        age = 36
+        country = 'afghanistan'
+
+    setattr(Person, 'age', 40)
+    print(Person.age)
+
+    9)
+    # 9 python slice()
+    a = ('a', 'b', 'c', 'd', 'e', 'f')
+    print(a[slice(3, 5)])
+
+    10)
+    # 10 python sorted
+    number = [8, 4, 5, 3, 5]
+    print(sorted(number))
+
+    11)
+    # 11python staticmethod()
+    class Geeks:
+    course = 'dsa'
+    list_of_instance = []
+
+    def __init__(self, name):
+        self.name = name
+        Geeks.list_of_instance.append(self)
+
+    @classmethod
+    def get_course(cls):
+        return f'course: {cls.course}'
+
+    @classmethod
+    def get_instance_count(cls):
+        return f'number of instance: {len(cls.list_of_instance)}'
+
+    @staticmethod
+    def welcome_message():
+        return 'welcome to geeks for geeks'
+
+    # g1 = Geeks()
+    # g2 = Geeks()
+
+    print(Geeks.get_course())
+    print(Geeks.get_instance_count())
+
+    print(Geeks.welcome_message())
+
+    12)
+    # python str()
+    a = 12
+    print(str(a))
+
+    13)
+    # python sum()
+    a = [1, 2, 3, 4, 5, 6]
+    print(sum(a))
+
+    14)
+    # python super()
+    class Person:
+        def __init__(self, name, id):
+            self.name = name
+            self.id = id
+
+    class Employee(Person):
+        def __init__(self, name, id, role):
+            super().__init__(name, id)
+            self.role = role
+
+    emp = Employee("Alice", 101, "Developer")
+    print(emp.name)
+
+    15)
+    # python tuple()
+    a = [1, 3, 4, 5, 6]
+    print(tuple(a))
+
+    16)
+    # python type()
+    a = 12
+    print(type(a))
+
+    17)
+    # python vars()
+
+    18)
+    # python zip()
+    list1 = ['a', 'b', 'c', 'd']
+    list2 = ['aa', 'bb', 'cc', 'dd']
+    print(dict(zip(list1, list2)))
+
+    19)
+    # python import()
+    from math import *
+
+    20)
+    # python abs()
+    a = -12
+    print(abs(a))
+
+    21)
+    # python all()
+    list = [5>2, 2==2, 2<3]
+    print(all(list))
+
+    22)
+    # python any()
+    list = [5 < 2, 2 != 2, 2 < 3]
+    print(any(list))
+
+    23)
+    # python ascii()
+    print(ascii('Ø§Ø­ÙØ¯Û'))
+
+    24)
+    # python bin()
+    a = 12
+    print(bin(a))
+
+    25)
+    # python bool()
+    a = 1
+    print(bool(a))
+
+    26)
+    # python bytearray()
+    num = 3
+    print(bytearray(num))
+
+    27)
+    # python bytes()
+    num = 3
+    print(bytes(num))
+
+    28)
+    # python callable()
+    class Foo:
+    def __call__(self):
+        print("Called")
+
+    foo_instance = Foo()
+    foo_instance()
+
+    29)
+    # python classmethod()
+    class Geeks:
+    course = 'dsa'
+    list_of_instance = []
+
+    def __init__(self, name):
+        self.name = name
+        Geeks.list_of_instance.append(self)
+
+    @classmethod
+    def get_course(cls):
+        return f'course: {cls.course}'
+
+    @classmethod
+    def get_instance_count(cls):
+        return f'number of instance: {len(cls.list_of_instance)}'
+
+    @staticmethod
+    def welcome_message():
+        return 'welcome to geeks for geeks'
+
+    # g1 = Geeks()
+    # g2 = Geeks()
+
+    print(Geeks.get_course())
+    print(Geeks.get_instance_count())
+
+    print(Geeks.welcome_message())
+
+    30)
+    # python compile()
+    code = 'print('first line', 2+2)'
+    code_2line ='print('second line', 2+3)'
+
+
+    code_obj = compile(code, 'draft', 'exec')
+    code_obj_2line = compile(code_2line, 'draft1', 'exec')
+
+
+    exec(code_obj)
+    exec(code_obj_2line)
+
+    31)
+    # python complex()
+    complex(1,1)
+
+    32)
+    # python delattr()
+    class Car:
+    def __init__(self):
+        self.speed = 100
+
+
+    car = Car()
+    print(car.speed)
+
+    #both do the same
+    del car.speed
+    delattr(car, 'speed')
+
+    print(car.speed)
+
+    33)
+    # python dict()
+    print(dict(a=1, b=2))
+    print(dict({'a':1, 'b':2}, c=3))
+    print(dict([('a',2),('b',2)], c=3, d=4))
+
+    34)
+    # python dir()
+    list = [1,2,3]
+    print(dir(list)) #list methods and attributes available in an object
+
+    class Car:
+    def corolla(self):
+        print('this is corolla')
+
+        def runner(self):
+            print('this is runner car')
+
+
+    print(dir(Car()))
+
+    # python divmod()
+    print(divmod(4,2))
+
+    # python enumerate()
+    list = ['apple', 'ahmad', 'book']
+
+    for index, name in enumerate(list):
+        print(index, name)
+
+    35)
+    # python eval()
+    original_string = repr("Hello, world!")
+    print(original_string)  # Output: "'Hello, world!'"
+
+    recreated_object = eval(original_string)
+    print(recreated_object)  # Output: Hello, world!
+
+    36)
+    # python exec()
+    code = 'print('first line', 2+2)'
+    code_2line ='print('second line', 2+3)'
+
+    code_obj = compile(code, 'draft', 'exec')
+    code_obj_2line = compile(code_2line, 'draft1', 'exec')
+
+    exec(code_obj)
+    exec(code_obj_2line)
+
+    37)
+    # python filter()
+    list1 = [1, 2, 3, 4, 5]
+    a = list(filter(lambda n: n % 2 == 0, list1))
+    print(a)
+
+    38)
+    # python float()
+    a = 12
+    print(float(a))
+
+    39)
+    # python format
+    name = 'ahmad'
+    fname = 'abdullah'
+
+    greeting = 'hello, {} my father name is {}'.format(name, fname)
+    print(greeting)
+
+    40)
+    # python frozenset()
+    list = {1, 2, 3, 4}
+    frozen_set = frozenset(list)
+    print(frozen_set)
+
+    # frozen_set.add(5) produce error because in frozenset we cant add
+
+    41)
+    # python getattr()
+    class Person:
+        name = 'ahmad'
+
+    person = Person()
+    print(getattr(person, 'name'))
+    print(getattr(person, 'fname', 'dont have father name '))
+
+    42)
+    # python globals()
+    CONSONANT = 12
+
+    def global1():
+        global CONSONANT
+        CONSONANT += 1
+
+        print(CONSONANT)
+
+    global1()
+
+    43)
+    # python hasattr()
+    class Car:
+        brand = 'corolla'
+        model = '2024'
+
+    car = Car()
+    has_brand_attribute = hasattr(car, 'brand')
+    has_color_attribute = hasattr(car, 'color')
+    print(has_brand_attribute, has_color_attribute)
+
+    44)
+    # python hash()
+    print(hash((1, 2, 3)))
+
+    45)
+    # python help()
+    print(help('int'))
+
+    46)
+    # python hex()
+    print(hex(10))
+
+    47)
+    # python id()
+    a = 12
+    b = 12
+    print(id(a))
+    print(id(b))
+
+    48)
+    # python input()
+    a = input("enter you name")
+
+    49)
+    # python int()
+    a = '12'
+    print(int(a))
+
+    50)
+    # python isinstance
+    class Big:
+        pass
+
+    small = Big()
+    print(isinstance(small, Big))
+
+    51)
+    # python issubclass()
+    class Big:
+        pass
+
+    class Small(Big):
+        pass
+
+    print(issubclass(Small, Big))
+
+    52)
+    # python iter()
+    list = ['apple', 'banana', 'cat']
+    iter_list = iter(list)
+
+    for i in iter_list:
+        print('this is iter (', i, ')')
+
+    list2 = ['apple', 'banana', 'cat']  # another usage of iter() without of for loop.
+    iter_list = iter(list2)
+    print(next(iter_list))
+    print(next(iter_list))
+    print(next(iter_list))
+
+    53)
+    # python len()
+    a = 'i am a good boy'
+    print(len(a))
+
+    54)
+    a = [12, 13, 1, 3]
+    print(len(a))
+
+    55)
+    # python list()
+    a = (1, 2, 4)
+    print(list(a))
+
+    56)
+    # python locals()
+    def greet():
+        a = 12
+        print(locals())
+
+    greet()
+
+    57)
+    # python map()
+    list3 = [1, 2, 3, 4]
+
+    a = list(map(lambda n: n * n, list3))
+    print(a)
+
+    58)
+    # python max()
+    list1 = [1, 2, 3, 4]
+    print(max(list1))
+
+    59)
+    # python memoryview()
+    data = b'hello world'
+    memory_view = memoryview(data)
+    first_bite = memory_view[0]
+    sub_view = memory_view[7:12]
+
+    print(memory_view)
+    print(first_bite)
+    print(sub_view)
+    print(sub_view.tobytes())
+    print(first_bite.to_bytes())
+
+    60)
+    # python min()
+    list1 = [1, 2, 3, 4]
+    print(min(list1))
+
+    61)
+    # python next()
+    list2 = ['apple', 'banana', 'cat']  # another usage of iter() without of for loop.
+    iter_list = iter(list2)
+    print(next(iter_list))
+    print(next(iter_list))
+    print(next(iter_list))
+
+    62)
+    # python object()
+    'Even without explicitly mentioning object() in your class definition, your class inherits from it by default,
+        giving your objects access to methods'
+
+    class vehicle(object):
+        def __init__(self, name, year):
+            self.name = name
+            self.year = year
+
+        def info(self):
+            print(f'this is the car {self.name} and year of {self.year}')
+
+    car1 = vehicle('corolla', 2024)
+    car1.info()
+
+    63)
+    # python oct()
+    print(oct(8))
+
+    64)
+    # python open()
+    with open('text.txt', mode='w') as t:
+        t.write('ahmad and mahmod')
+
+    65)
+    # python ord()
+    a = ord('a')
+    print(a, chr(a))
+
+    66)
+    # python pow()
+    print(pow(2, 3))]''')
+
+
+def factorial():
+    label.delete('1.0', 'end')
+    label.insert(END,"""def factorial(n):
+    if n == 1 or n == 0:
+        return 1
+    else:
+        return n * factorial(n-1)""")
+
+
+def fibonnaci():
+    label.delete('1.0', 'end')
+    label.insert(END, '''def fibonacci(n):
+    if n <= 1:
+        return n
+    else:
+        return fibonacci(n-1) + fibonacci(n-2)
+
+print(fibonacci(5))''')
+
+
+def one_else():
+    label.delete('1.0', 'end')
+    label.insert(END, '''one else''')
+
+
+label_frame = LabelFrame(frame, text='Select One of These:', font=('modern', 25, 'bold'), fg=COLOR2, bg=COLOR1)
+label_frame.grid(column=0, row=0, padx=20, pady=20)
+
+button_function = Button(label_frame, text='Built in functions', command=built_in_function, font=('modern', 20, 'bold'), fg='black', activebackground=COLOR1, bg=COLOR2)
+button_function.grid(column=0, row=0, padx=30, pady=30)
+button_function = Button(label_frame, text='factorial', command=factorial, font=('modern', 20, 'bold'), fg='black', activebackground=COLOR1, bg=COLOR2, padx=40)
+button_function.grid(column=1, row=0, padx=30, pady=30)
+button_function = Button(label_frame, text='fibonnaci', command=fibonnaci, font=('modern', 20, 'bold'), fg='black', activebackground=COLOR1, bg=COLOR2, padx=40)
+button_function.grid(column=2, row=0, padx=30, pady=30)
+button_function = Button(label_frame, text='one else', command= one_else, font=('modern', 20, 'bold'), fg='black', activebackground=COLOR1, bg=COLOR2, padx=40)
+button_function.grid(column=3, row=0, padx=30, pady=30)
+
+window.mainloop()
